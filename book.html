@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a room — The Saltbox Inn, Camden Maine</title>
+<meta name="description" content="Book directly with the inn. Pick your dates, pick a room, see the whole price including tax before you commit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,700;0,800;1,400&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div id="sitehead"></div>
+
+<main class="wrap">
+  <h1 style="margin-top:1.6rem">Book a room</h1>
+  <div class="redrule"></div>
+  <p class="lede" style="max-width:44rem">Pick your dates, then a room. The price on the right is the whole price — room, breakfast, parking, and the 9% Maine lodging tax, itemized. No card numbers online: you pay at the house, and the booking counts as a request until we&rsquo;ve emailed you back, which we do ourselves, usually within a few hours.</p>
+
+  <div id="booking-area">
+    <div class="booklayout">
+      <div class="bookmain">
+
+        <h3 style="margin-top:0">1. Your dates</h3>
+        <div class="formgrid">
+          <div class="field">
+            <label for="bk-in">Arrive (check-in from 3 PM)</label>
+            <input type="date" id="bk-in">
+          </div>
+          <div class="field">
+            <label for="bk-out">Leave (check-out by 11 AM)</label>
+            <input type="date" id="bk-out">
+          </div>
+        </div>
+        <p class="err" id="date-err"></p>
+
+        <h3>2. A room</h3>
+        <div id="room-choices"></div>
+
+        <h3>3. Who&rsquo;s coming</h3>
+        <form id="guest-form" novalidate>
+          <div class="formgrid">
+            <div class="field">
+              <label for="g-name">Full name</label>
+              <input type="text" id="g-name" autocomplete="name" placeholder="Your name">
+            </div>
+            <div class="field">
+              <label for="g-phone">Phone</label>
+              <input type="tel" id="g-phone" autocomplete="tel" placeholder="(207) 555-0100">
+            </div>
+            <div class="field">
+              <label for="g-email">Email</label>
+              <input type="email" id="g-email" autocomplete="email" placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label for="g-arrival">Roughly when will you arrive?</label>
+              <select id="g-arrival">
+                <option>3 PM</option><option>4 PM</option><option selected>5 PM</option>
+                <option>6 PM</option><option>7 PM</option><option>8 PM</option><option>9 PM</option>
+                <option>After 9 PM</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="g-note">Anything we should know? <span class="muted" style="font-weight:400">(optional — allergies, a dog in the Garden Room, a crib, a quiet corner)</span></label>
+              <textarea id="g-note" rows="3"></textarea>
+            </div>
+          </div>
+          <p class="err" id="form-err"></p>
+          <button class="btn red" type="submit" id="submit-btn">Send the booking request</button>
+          <p class="small muted" style="margin-top:.6rem">Free cancellation until 7 days before you arrive. After that, the first night is on you — unless we rebook the room, in which case we&rsquo;ll refund it and not make a thing of it.</p>
+        </form>
+
+      </div>
+
+      <aside class="bookside" id="bookside">
+        <h3>Your stay</h3>
+        <div id="stay-summary"><p class="muted">Pick dates and a room and the arithmetic will show up here.</p></div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="confirmation" style="display:none"></div>
+</main>
+
+<div id="sitefoot"></div>
+<div id="chatmount"></div>
+
+<script src="js/data.js"></script>
+<script src="js/inn.js"></script>
+<script src="js/app.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/book.js"></script>
+</body>
+</html>
