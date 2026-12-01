@@ -39,9 +39,32 @@
     function rateLine(r) {
       return '$' + r.weekday + ' Sun–Thu &middot; $' + r.weekend + ' Fri–Sat';
     }
+    // the quick facts, straight out of the room data — one character
+    // note per room, each one lifted from its own description
+    var roomNote = {
+      'harbor': 'Harbor view',
+      'widows-walk': 'Best view in the house',
+      'captains': 'Quietest room in the house',
+      'garden': 'Own door to the garden',
+      'porch': 'Over the front porch',
+      'twins': 'Warmest room in winter'
+    };
+    function bathChip(bath) {
+      if (/tub and shower/.test(bath)) return 'Tub &amp; shower';
+      if (/over tub/.test(bath)) return 'Shower over tub';
+      return 'Shower only';
+    }
+    function chips(r) {
+      var list = ['Sleeps ' + r.sleeps, r.bed, bathChip(r.bath), roomNote[r.id]];
+      if (r.id === 'harbor') list.push('Fireplace');
+      var html = '<p class="chips">';
+      list.forEach(function (c) { html += '<span class="chip">' + c + '</span>'; });
+      return html + '</p>';
+    }
     function txtBlock(r) {
       return '<h3><a href="room.html?id=' + r.id + '">' + r.name + '</a></h3>' +
         '<p>' + r.short + '</p>' +
+        chips(r) +
         '<p class="rate">' + rateLine(r) + '</p>' +
         '<p><a href="room.html?id=' + r.id + '">The full story &rarr;</a> &nbsp;·&nbsp; ' +
         '<a href="book.html?room=' + r.id + '">Book this room</a></p>';

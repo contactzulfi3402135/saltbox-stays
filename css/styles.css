@@ -173,6 +173,13 @@ label { display: block; font-size: .88rem; font-weight: 600; margin-bottom: 4px;
 .roomcard.tall img { height: 300px; }
 .roomcard .rate { font-weight: 600; color: var(--navy); }
 
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 .7rem; }
+.chip {
+  font-size: .78rem; line-height: 1.3; color: var(--navy);
+  background: var(--wash); border: 1px solid var(--line);
+  border-radius: 999px; padding: 3px 10px; white-space: nowrap;
+}
+
 .facts { font-size: .95rem; }
 .facts dt { font-weight: 600; color: var(--navy); float: left; clear: left; width: 7.5rem; margin-bottom: .3rem; }
 .facts dl { margin: 0; }
