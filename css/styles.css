@@ -157,6 +157,32 @@ label { display: block; font-size: .88rem; font-weight: 600; margin-bottom: 4px;
 .beat h3 { margin: .15rem 0 .3rem; }
 .beat p { margin-bottom: 0; }
 
+/* ---------- who it suits (home) ---------- */
+
+.fit-cols { display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 1.2rem; }
+.fit-col { flex: 1 1 21rem; background: var(--wash); padding: 6px 22px 14px; }
+.fit-col ul { margin: 0; padding-left: 1.1rem; }
+.fit-col li { margin-bottom: .5rem; }
+
+/* ---------- guest book stats (home) ---------- */
+
+.gb-stats { display: flex; gap: 2rem; flex-wrap: wrap; margin: .4rem 0 1.8rem; }
+.gb-stat { flex: 0 1 12rem; border-top: 2px solid var(--door-red); padding-top: .5rem; }
+.gb-stat b { display: block; font-family: "Bitter", Georgia, serif; font-size: 1.7rem; color: var(--navy); line-height: 1.15; }
+.gb-stat span { font-size: .88rem; color: var(--gray); }
+
+/* ---------- faq (home) ---------- */
+
+.faq { margin-top: 2.6rem; }
+.faq-item { border-top: 1px solid var(--line); padding: .95rem 0; }
+.faq-item:last-child { border-bottom: 1px solid var(--line); }
+.faq-item summary {
+  font-family: "Bitter", Georgia, serif; font-weight: 700; font-size: 1.05rem;
+  color: var(--navy); cursor: pointer;
+}
+.faq-item summary::marker { color: var(--door-red); }
+.faq-item p { margin: .55rem 0 .1rem; max-width: 44rem; }
+
 /* ---------- rooms ---------- */
 
 .roomrow { display: flex; gap: 2rem; margin: 2.2rem 0; flex-wrap: wrap; align-items: flex-start; }

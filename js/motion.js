@@ -180,7 +180,9 @@
     { box: '.roomgrid', item: '.roomcard' },
     { box: '.guestbook', item: 'blockquote' },
     { box: '.collage', item: '.collage-item' },
-    { box: '.beats', item: '.beat' }
+    { box: '.beats', item: '.beat' },
+    { box: '.fit-cols', item: '.fit-col' },
+    { box: '.faq', item: '.faq-item' }
   ];
   groups.forEach(function (g) {
     document.querySelectorAll(g.box).forEach(function (box) {
@@ -206,7 +208,8 @@
     'main h2',
     '.split > *',
     '.band',
-    '.note-box'
+    '.note-box',
+    '.gb-stats'
   ];
   var singles = [];
   singleSelectors.forEach(function (sel) {
