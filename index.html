@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Saltbox Inn — Camden, Maine</title>
+<meta name="description" content="A six-room inn in a 1790 saltbox house in Camden, Maine. Breakfast included, ten minutes' walk to the harbor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,700;0,800;1,400&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div id="sitehead"></div>
+
+<main class="wrap">
+
+  <figure class="hero" style="margin-left:0;margin-right:0">
+    <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=1600&q=80&auto=format&fit=crop" alt="The Saltbox Inn from the street — a white house with a long porch">
+    <figcaption>The house from Bay View Street. Most evenings end up on that porch.</figcaption>
+  </figure>
+
+  <div class="intro">
+    <div class="text">
+      <h1>A small inn in an old saltbox, ten minutes from the harbor.</h1>
+      <div class="redrule"></div>
+      <p class="lede">Six rooms, a big breakfast, and a house that has stood on this street since 1790. We&rsquo;re Martha and Tom Ellery — we bought the place in 2004, fixed the roof twice, and still argue about the right way to make coffee.</p>
+      <p>The harbor is a ten-minute walk downhill: working boats, two schooners that take people out for the day, and a coffee shop that opens earlier than we do. Camden Hills State Park is a five-minute drive if you want the view from Mt. Battie, which is the one on all the postcards, and for once the postcards are not exaggerating.</p>
+      <p>Breakfast is included in every rate, and so is parking. There are no other fees, added at the door or anywhere else.</p>
+    </div>
+    <aside class="side">
+      <h3>Good to know</h3>
+      <ul>
+        <li>Check-in from 3 PM, until about 9. Later than that, <a href="about.html">read this</a>.</li>
+        <li>Coffee is out at 6:30. Breakfast is at 8.</li>
+        <li>One dog is welcome in the Kitchen Garden Room ($25 a stay).</li>
+        <li>Parking is behind the house and it&rsquo;s free.</li>
+        <li>The Wi-Fi reaches every room except, some days, the Widow&rsquo;s Walk. We&rsquo;re working on it.</li>
+      </ul>
+    </aside>
+  </div>
+
+  <form class="checkbar" id="checkbar">
+    <div>
+      <h3>Check your dates</h3>
+      <span class="small muted">Two-night minimum on October weekends, otherwise none.</span>
+    </div>
+    <div class="field">
+      <label for="cb-in">Arrive</label>
+      <input type="date" id="cb-in" required>
+    </div>
+    <div class="field">
+      <label for="cb-out">Leave</label>
+      <input type="date" id="cb-out" required>
+    </div>
+    <button class="btn red" type="submit">See what&rsquo;s free</button>
+  </form>
+
+  <h2>Three of the six rooms</h2>
+  <p class="muted" style="max-width:42rem">Every room is different because the house made them that way. The full list, with honest descriptions, is on the <a href="rooms.html">rooms page</a>.</p>
+
+  <div id="home-rooms"></div>
+
+  <div class="split">
+    <div class="grow">
+      <h2 style="margin-top:0">Breakfast</h2>
+      <p>Coffee is out at 6:30 — help yourself, the mugs are in the cupboard by the stove. Breakfast is at 8 at the big table: eggs from a farm two roads over, whatever Martha is baking that week, fruit, and toast that actually fills the plate.</p>
+      <p>If you&rsquo;re leaving early — a sunrise sail, the first ferry to Vinalhaven — tell us the night before and we&rsquo;ll pack you something for the road. People forget to ask. Ask.</p>
+      <p class="small muted">Allergies and such: tell us when you book and we&rsquo;ll work around them. The kitchen handles gluten-free most weeks without any fuss.</p>
+    </div>
+    <div class="pic">
+      <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?w=1000&q=80&auto=format&fit=crop" alt="Breakfast laid out on the big table">
+    </div>
+  </div>
+
+  <figure class="band" style="margin-left:0;margin-right:0">
+    <img src="https://images.unsplash.com/photo-1540946485063-a40da27545f8?w=1600&q=80&auto=format&fit=crop" alt="A sailboat under way off the Maine coast">
+    <figcaption class="small muted" style="padding-top:7px">Penobscot Bay, on a day when the wind cooperated. The harbor is ten minutes&rsquo; walk; the boats leave from the public landing.</figcaption>
+  </figure>
+
+  <section class="guestbook">
+    <h2>From the guest book</h2>
+    <blockquote>
+      &ldquo;Rain the whole weekend and we didn&rsquo;t mind. Tom lent us boots. The blueberry cake alone was worth the drive.&rdquo;
+      <footer>— Deb &amp; Alan R., Burlington VT, October</footer>
+    </blockquote>
+    <blockquote>
+      &ldquo;Third stay. The Garden Room again because the dog insists. Breakfast was at 8, we were at the table at 7:55 like always.&rdquo;
+      <footer>— M. Callahan, Portland, June</footer>
+    </blockquote>
+    <blockquote>
+      &ldquo;Stairs to the Widow&rsquo;s Walk are no joke but the harbor at 6 AM from that window is the best thing I&rsquo;ve seen all year.&rdquo;
+      <footer>— Priya S., Boston, September</footer>
+    </blockquote>
+  </section>
+
+</main>
+
+<div id="sitefoot"></div>
+<div id="chatmount"></div>
+
+<script src="js/data.js"></script>
+<script src="js/inn.js"></script>
+<script src="js/app.js"></script>
+<script src="js/chat.js"></script>
+<script>
+  // three rooms on the home page: the Harbor Room wide, then two uneven
+  (function () {
+    var host = document.getElementById('home-rooms');
+    var picks = ['harbor', 'widows-walk', 'garden'];
+    var html = '';
+    picks.forEach(function (id, i) {
+      var r = SALTBOX.roomById(id);
+      if (i === 0) {
+        html += '<div class="roomrow"><div class="pic"><a href="room.html?id=' + r.id + '">' +
+          '<img src="' + r.photo + '" alt="' + r.name + '"></a></div>' +
+          '<div class="txt"><h3><a href="room.html?id=' + r.id + '">' + r.name + '</a></h3>' +
+          '<p>' + r.short + '</p>' +
+          '<p class="rate">$' + r.weekday + ' a night, $' + r.weekend + ' on Fridays and Saturdays.</p>' +
+          '<p><a href="room.html?id=' + r.id + '">More about this room &rarr;</a></p></div></div>';
+      }
+    });
+    html += '<div class="roomgrid">';
+    picks.slice(1).forEach(function (id, i) {
+      var r = SALTBOX.roomById(id);
+      html += '<div class="roomcard' + (i === 0 ? ' tall' : '') + '"><a href="room.html?id=' + r.id + '">' +
+        '<img src="' + r.photo + '" alt="' + r.name + '"></a>' +
+        '<h3><a href="room.html?id=' + r.id + '">' + r.name + '</a></h3>' +
+        '<p>' + r.short + '</p>' +
+        '<p class="rate">$' + r.weekday + ' / $' + r.weekend + ' weekends</p></div>';
+    });
+    html += '</div>';
+    host.innerHTML = html;
+  })();
+
+  document.getElementById('checkbar').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var i = document.getElementById('cb-in').value;
+    var o = document.getElementById('cb-out').value;
+    if (i && o) location.href = 'book.html?in=' + i + '&out=' + o;
+  });
+</script>
+</body>
+</html>
