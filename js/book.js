@@ -33,6 +33,7 @@
       choicesEl.innerHTML = '<p class="muted">Once the dates make sense, the rooms and their prices will show up here.</p>';
       selected = null;
       renderSummary();
+      if (window.SALTBOX_DIARY) window.SALTBOX_DIARY.render();
       return;
     }
     dateErr.textContent = '';
@@ -65,6 +66,7 @@
       });
     });
     renderSummary();
+    if (window.SALTBOX_DIARY) window.SALTBOX_DIARY.render();
   }
 
   function renderSummary() {
@@ -147,6 +149,10 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
     });
   }
+
+  // the house diary (js/diary.js) reads the picked room through here,
+  // so its crossed-out nights are always for the room you're looking at
+  window.SALTBOX_BOOKING = { getRoom: function () { return selected; } };
 
   renderChoices();
 })();

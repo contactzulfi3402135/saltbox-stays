@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book a room — The Saltbox Inn, Camden Maine</title>
 <meta name="description" content="Book directly with the inn. Pick your dates, pick a room, see the whole price including tax before you commit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316283a'/%3E%3Crect x='12' y='10' width='8' height='14' fill='%23b3402e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,700;0,800;1,400&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/motion.css">
 </head>
 <body>
 
@@ -15,7 +17,7 @@
 
 <main class="wrap">
   <h1 style="margin-top:1.6rem">Book a room</h1>
-  <div class="redrule"></div>
+  <div class="roofrule"></div>
   <p class="lede" style="max-width:44rem">Pick your dates, then a room. The price on the right is the whole price — room, breakfast, parking, and the 9% Maine lodging tax, itemized. No card numbers online: you pay at the house, and the booking counts as a request until we&rsquo;ve emailed you back, which we do ourselves, usually within a few hours.</p>
 
   <div id="booking-area">
@@ -34,6 +36,8 @@
           </div>
         </div>
         <p class="err" id="date-err"></p>
+
+        <div class="diary" id="diary"></div>
 
         <h3>2. A room</h3>
         <div id="room-choices"></div>
@@ -91,5 +95,7 @@
 <script src="js/app.js"></script>
 <script src="js/chat.js"></script>
 <script src="js/book.js"></script>
+<script src="js/diary.js"></script>
+<script src="js/motion.js"></script>
 </body>
 </html>

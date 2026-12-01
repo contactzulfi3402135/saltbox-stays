@@ -329,6 +329,7 @@ button.dcell.free:hover { background: var(--band); }
 }
 .dcell.endpoint { background: var(--ink); color: #fff; font-weight: 700; }
 .dcell.endpoint::after { background: #fff; }
+.dcell.leaving { box-shadow: inset 0 0 0 1.5px var(--ink); border-radius: 50%; }
 .dcell.today .num { text-decoration: underline; text-underline-offset: 3px; }
 .diary-legend { font-size: .84rem; color: var(--soft); margin-top: .8rem; display: flex; gap: 1.4rem; flex-wrap: wrap; align-items: center; }
 .diary-legend .swatch { display: inline-flex; align-items: center; gap: .4rem; }
