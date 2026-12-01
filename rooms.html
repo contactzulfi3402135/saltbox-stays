@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rooms &amp; rates — The Saltbox Inn, Camden Maine</title>
 <meta name="description" content="Six rooms in a 1790 saltbox house in Camden, Maine. Honest descriptions, plain rates, breakfast included.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316283a'/%3E%3Crect x='12' y='10' width='8' height='14' fill='%23b3402e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,700;0,800;1,400&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
@@ -16,7 +17,7 @@
 
 <main class="wrap">
   <h1 style="margin-top:1.6rem">The six rooms</h1>
-  <div class="redrule"></div>
+  <div class="roofrule"></div>
   <p class="lede">No two are alike, because the house was built by a sea captain in 1790 and not by a hotel chain last year. Rates are per night and include breakfast and parking. Friday and Saturday nights cost more, like everywhere in Camden. Maine&rsquo;s 9% lodging tax is added at booking — you&rsquo;ll see it before you pay, not after.</p>
   <p class="muted">We&rsquo;ve written the drawbacks into each description on purpose. A room that isn&rsquo;t right for you does nobody any good.</p>
 
@@ -61,55 +62,24 @@
       list.forEach(function (c) { html += '<span class="chip">' + c + '</span>'; });
       return html + '</p>';
     }
-    function txtBlock(r) {
-      return '<h3><a href="room.html?id=' + r.id + '">' + r.name + '</a></h3>' +
+    function entry(r, flip) {
+      return '<article class="room-entry' + (flip ? ' flip' : '') + '">' +
+        '<div class="pic"><a href="room.html?id=' + r.id + '">' +
+        '<img src="' + r.photo + '" alt="' + r.photoAlt + '" data-fade></a></div>' +
+        '<div class="txt"><h3><a href="room.html?id=' + r.id + '">' + r.name + '</a></h3>' +
         '<p>' + r.short + '</p>' +
         chips(r) +
+        '<p class="small muted" style="max-width:34rem"><b style="color:var(--ink)">The honest part:</b> ' + r.quirks + '</p>' +
         '<p class="rate">' + rateLine(r) + '</p>' +
         '<p><a href="room.html?id=' + r.id + '">The full story &rarr;</a> &nbsp;·&nbsp; ' +
-        '<a href="book.html?room=' + r.id + '">Book this room</a></p>';
+        '<a href="book.html?room=' + r.id + '">Book this room</a></p></div></article>';
     }
-    var host = document.getElementById('rooms-list');
-    var html = '';
-
-    // Harbor gets the wide row at the top — it's the room people ask for
-    var harbor = SALTBOX.roomById('harbor');
-    html += '<div class="roomrow"><div class="pic"><a href="room.html?id=harbor">' +
-      '<img src="' + harbor.photo + '" alt="' + harbor.photoAlt + '"></a></div>' +
-      '<div class="txt">' + txtBlock(harbor) + '</div></div>';
-
-    // then a pair, uneven on purpose
-    html += '<div class="roomgrid">';
-    ['widows-walk', 'captains'].forEach(function (id, i) {
-      var r = SALTBOX.roomById(id);
-      html += '<div class="roomcard' + (i === 0 ? ' tall' : '') + '">' +
-        '<a href="room.html?id=' + r.id + '"><img src="' + r.photo + '" alt="' + r.photoAlt + '"></a>' +
-        txtBlock(r) + '</div>';
-    });
-    html += '</div>';
-
-    // Garden gets its own row, photo on the right, because of the dog thing
-    var garden = SALTBOX.roomById('garden');
-    html += '<div class="roomrow flip"><div class="pic"><a href="room.html?id=garden">' +
-      '<img src="' + garden.photo + '" alt="' + garden.photoAlt + '"></a></div>' +
-      '<div class="txt">' + txtBlock(garden) +
-      '<p class="small muted">This is the dog room. One dog, $25 a stay — <a href="room.html?id=garden">details on its page</a>.</p></div></div>';
-
-    html += '<div class="roomgrid">';
-    ['porch', 'twins'].forEach(function (id, i) {
-      var r = SALTBOX.roomById(id);
-      html += '<div class="roomcard' + (i === 1 ? ' tall' : '') + '">' +
-        '<a href="room.html?id=' + r.id + '"><img src="' + r.photo + '" alt="' + r.photoAlt + '"></a>' +
-        txtBlock(r) + '</div>';
-    });
-    html += '</div>';
-
-    host.innerHTML = html;
+    var order = ['harbor', 'widows-walk', 'captains', 'garden', 'porch', 'twins'];
+    document.getElementById('rooms-list').innerHTML = order.map(function (id, i) {
+      return entry(SALTBOX.roomById(id), i % 2 === 1);
+    }).join('');
   })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 <script src="js/motion.js"></script>
 </body>
 </html>
