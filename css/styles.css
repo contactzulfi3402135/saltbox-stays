@@ -136,6 +136,27 @@ label { display: block; font-size: .88rem; font-weight: 600; margin-bottom: 4px;
 }
 .guestbook blockquote footer { font-family: "Public Sans", sans-serif; font-style: normal; font-size: .86rem; color: var(--gray); margin-top: .3rem; }
 
+/* ---------- the house (home story) ---------- */
+
+.story { margin-top: 2.6rem; }
+.story-grid { display: flex; gap: 2.6rem; flex-wrap: wrap; align-items: flex-start; margin-top: 1.4rem; }
+
+.collage { flex: 1 1 26rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.collage-item { margin: 0; }
+.collage-item:nth-child(even) { margin-top: 2.4rem; }
+.collage-photo { overflow: hidden; }
+.collage-photo img { width: 100%; height: 205px; object-fit: cover; }
+.collage-item:nth-child(1) .collage-photo img,
+.collage-item:nth-child(4) .collage-photo img { height: 255px; }
+.collage-item figcaption { font-size: .85rem; color: var(--gray); padding-top: 6px; }
+
+.beats { flex: 1 1 21rem; }
+.beat { border-left: 2px solid var(--line); padding: 0 0 1.5rem 1.3rem; }
+.beat:last-child { padding-bottom: 0; }
+.beat-year { font-family: "Bitter", Georgia, serif; font-weight: 800; color: var(--door-red); font-size: 1.05rem; }
+.beat h3 { margin: .15rem 0 .3rem; }
+.beat p { margin-bottom: 0; }
+
 /* ---------- rooms ---------- */
 
 .roomrow { display: flex; gap: 2rem; margin: 2.2rem 0; flex-wrap: wrap; align-items: flex-start; }

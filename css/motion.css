@@ -27,6 +27,10 @@ html.lenis, html.lenis body { height: auto; }
 .band-photo { overflow: hidden; }
 .band-photo img { will-change: transform; }
 
+/* same for the story collage photos — motion.js scales them up and
+   drifts each one at its own pace inside its frame */
+.collage-photo img { will-change: transform; }
+
 /* ---------- header stays put ---------- */
 /* The whole header sticks: the phone number and the Book a room
    button stay one glance away however far down the page someone

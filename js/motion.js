@@ -178,7 +178,9 @@
   // rise together with a small stagger rather than one lonely fade each
   var groups = [
     { box: '.roomgrid', item: '.roomcard' },
-    { box: '.guestbook', item: 'blockquote' }
+    { box: '.guestbook', item: 'blockquote' },
+    { box: '.collage', item: '.collage-item' },
+    { box: '.beats', item: '.beat' }
   ];
   groups.forEach(function (g) {
     document.querySelectorAll(g.box).forEach(function (box) {
@@ -235,6 +237,26 @@
       ease: 'none',
       scrollTrigger: {
         trigger: img.closest('.band-photo') || img,
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true
+      }
+    });
+  });
+
+  /* ---------- parallax on the story collage ---------- */
+  // Each photo drifts at the pace written on its figure (data-drift),
+  // so the collage feels staggered rather than moving as one slab.
+  document.querySelectorAll('.collage-item').forEach(function (item) {
+    var img = item.querySelector('img');
+    if (!img) return;
+    var drift = parseFloat(item.getAttribute('data-drift') || '7');
+    gsap.set(img, { scale: 1.18 });
+    gsap.fromTo(img, { yPercent: -drift }, {
+      yPercent: drift,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: item,
         start: 'top bottom',
         end: 'bottom top',
         scrub: true
