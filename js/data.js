@@ -16,9 +16,9 @@ var SALTBOX = (function () {
       bath: 'Private bathroom, tub and shower',
       floor: 'Second floor, front of the house',
       weekday: 185, weekend: 215,
-      photo: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1200&q=80&auto=format&fit=crop',
+      photo: 'img/harbor.jpg',
       photoAlt: 'The Harbor Room — a big bed and tall windows',
-      extraPhoto: 'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=1000&q=80&auto=format&fit=crop',
+      extraPhoto: 'img/harbor-bath.jpg',
       extraAlt: 'The Harbor Room bathroom, black-and-white tile',
       short: 'The biggest room in the house, at the front, with the tall windows and the reading chair nobody wants to get out of.',
       long: [
@@ -35,7 +35,7 @@ var SALTBOX = (function () {
       bath: 'Private bathroom, shower only',
       floor: 'Third floor — the top of the house',
       weekday: 175, weekend: 205,
-      photo: 'https://images.unsplash.com/photo-1591088398332-8a7791972843?w=1200&q=80&auto=format&fit=crop',
+      photo: 'img/widows.jpg',
       photoAlt: 'The Widow&rsquo;s Walk — bed and bench under the eaves',
       short: 'Top floor, under the eaves, with the harbor view the room is named for. Best view in the house, steepest stairs. Both things are true.',
       long: [
@@ -52,7 +52,7 @@ var SALTBOX = (function () {
       bath: 'Private bathroom, shower over tub',
       floor: 'Second floor, back of the house',
       weekday: 165, weekend: 195,
-      photo: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1200&q=80&auto=format&fit=crop',
+      photo: 'img/captains.jpg',
       photoAlt: 'The Captain&rsquo;s Room — bed, daybed and a sofa by the window',
       short: 'The quiet room at the back, named for the sea captain who built the house. Sleeps three if one of you takes the daybed.',
       long: [
@@ -69,9 +69,9 @@ var SALTBOX = (function () {
       bath: 'Private bathroom, shower only',
       floor: 'Ground floor, back of the house',
       weekday: 150, weekend: 180,
-      photo: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=1200&q=80&auto=format&fit=crop',
+      photo: 'img/garden-room.jpg',
       photoAlt: 'The Kitchen Garden Room — the bed, and the doors out to the garden',
-      extraPhoto: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=1000&q=80&auto=format&fit=crop',
+      extraPhoto: 'img/garden.jpg',
       extraAlt: 'The kitchen garden, just outside the room&rsquo;s door',
       short: 'Ground floor, with its own door to the garden. The one room where a dog can stay, and the easiest room if stairs are a problem.',
       long: [
@@ -88,7 +88,7 @@ var SALTBOX = (function () {
       bath: 'Private bathroom, shower only',
       floor: 'First floor, over the porch',
       weekday: 140, weekend: 165,
-      photo: 'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=1200&q=80&auto=format&fit=crop',
+      photo: 'img/porch-room.jpg',
       photoAlt: 'The Porch Room — a plain, bright room',
       short: 'The smallest and plainest room, over the front porch. Cheapest in the house and priced like it — good if you&rsquo;re out all day anyway.',
       long: [
@@ -105,7 +105,7 @@ var SALTBOX = (function () {
       bath: 'Private bathroom, tub and shower',
       floor: 'Second floor, middle of the house',
       weekday: 130, weekend: 155,
-      photo: 'https://images.unsplash.com/photo-1595576508898-0ad5c879a061?w=1200&q=80&auto=format&fit=crop',
+      photo: 'img/twins.jpg',
       photoAlt: 'The Twins&rsquo; Room — two beds and plenty of lamps',
       short: 'Two twin beds and a trundle underneath one of them. Built for kids, cousins, and friends who don&rsquo;t want to share a bed.',
       long: [
