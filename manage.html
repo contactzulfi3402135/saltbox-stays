@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Innkeeper view — The Saltbox Inn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,700;0,800;1,400&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div id="sitehead"></div>
+
+<main class="wrap">
+  <h1 style="margin-top:1.6rem">The book</h1>
+  <div class="redrule"></div>
+  <p class="muted" style="max-width:44rem">Everything booked through the website lands here. New ones arrive as <span class="status pending">Pending</span> — check the dates, then confirm, and the guest gets their email. Cancelling here frees the nights on the website straight away.</p>
+
+  <h2>This week</h2>
+  <div class="weekstrip" id="weekstrip"></div>
+
+  <h2>All bookings</h2>
+  <p id="bookings-summary" class="muted"></p>
+  <div style="overflow-x:auto">
+  <table class="bookings" id="bookings-table">
+    <thead>
+      <tr><th>Guest</th><th>Room</th><th>Dates</th><th>Nights</th><th>Total</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  </div>
+
+  <div class="note-box">
+    <p><b>Start over:</b> if this is the sample copy of the site, this button throws away every booking made here and puts back the original sample bookings. <button class="btn ghost mini" id="reset-btn" type="button">Put the sample bookings back</button></p>
+  </div>
+</main>
+
+<div id="sitefoot"></div>
+<div id="chatmount"></div>
+
+<script src="js/data.js"></script>
+<script src="js/inn.js"></script>
+<script src="js/app.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/manage.js"></script>
+</body>
+</html>
