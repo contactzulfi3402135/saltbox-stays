@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rooms &amp; rates — The Saltbox Inn, Camden Maine</title>
+<meta name="description" content="Six rooms in a 1790 saltbox house in Camden, Maine. Honest descriptions, plain rates, breakfast included.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,700;0,800;1,400&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div id="sitehead"></div>
+
+<main class="wrap">
+  <h1 style="margin-top:1.6rem">The six rooms</h1>
+  <div class="redrule"></div>
+  <p class="lede">No two are alike, because the house was built by a sea captain in 1790 and not by a hotel chain last year. Rates are per night and include breakfast and parking. Friday and Saturday nights cost more, like everywhere in Camden. Maine&rsquo;s 9% lodging tax is added at booking — you&rsquo;ll see it before you pay, not after.</p>
+  <p class="muted">We&rsquo;ve written the drawbacks into each description on purpose. A room that isn&rsquo;t right for you does nobody any good.</p>
+
+  <div id="rooms-list"></div>
+
+  <div class="note-box">
+    <p><b>If your dates look full, call us anyway.</b> Things move around — a booking gets cancelled, a stay gets shortened — and the book by the phone knows things this page doesn&rsquo;t. (207) 555-0119, between 8 AM and 9 PM.</p>
+  </div>
+</main>
+
+<div id="sitefoot"></div>
+<div id="chatmount"></div>
+
+<script src="js/data.js"></script>
+<script src="js/inn.js"></script>
+<script src="js/app.js"></script>
+<script src="js/chat.js"></script>
+<script>
+  (function () {
+    function rateLine(r) {
+      return '$' + r.weekday + ' Sun–Thu &middot; $' + r.weekend + ' Fri–Sat';
+    }
+    function txtBlock(r) {
+      return '<h3><a href="room.html?id=' + r.id + '">' + r.name + '</a></h3>' +
+        '<p>' + r.short + '</p>' +
+        '<p class="rate">' + rateLine(r) + '</p>' +
+        '<p><a href="room.html?id=' + r.id + '">The full story &rarr;</a> &nbsp;·&nbsp; ' +
+        '<a href="book.html?room=' + r.id + '">Book this room</a></p>';
+    }
+    var host = document.getElementById('rooms-list');
+    var html = '';
+
+    // Harbor gets the wide row at the top — it's the room people ask for
+    var harbor = SALTBOX.roomById('harbor');
+    html += '<div class="roomrow"><div class="pic"><a href="room.html?id=harbor">' +
+      '<img src="' + harbor.photo + '" alt="' + harbor.photoAlt + '"></a></div>' +
+      '<div class="txt">' + txtBlock(harbor) + '</div></div>';
+
+    // then a pair, uneven on purpose
+    html += '<div class="roomgrid">';
+    ['widows-walk', 'captains'].forEach(function (id, i) {
+      var r = SALTBOX.roomById(id);
+      html += '<div class="roomcard' + (i === 0 ? ' tall' : '') + '">' +
+        '<a href="room.html?id=' + r.id + '"><img src="' + r.photo + '" alt="' + r.photoAlt + '"></a>' +
+        txtBlock(r) + '</div>';
+    });
+    html += '</div>';
+
+    // Garden gets its own row, photo on the right, because of the dog thing
+    var garden = SALTBOX.roomById('garden');
+    html += '<div class="roomrow flip"><div class="pic"><a href="room.html?id=garden">' +
+      '<img src="' + garden.photo + '" alt="' + garden.photoAlt + '"></a></div>' +
+      '<div class="txt">' + txtBlock(garden) +
+      '<p class="small muted">This is the dog room. One dog, $25 a stay — <a href="room.html?id=garden">details on its page</a>.</p></div></div>';
+
+    html += '<div class="roomgrid">';
+    ['porch', 'twins'].forEach(function (id, i) {
+      var r = SALTBOX.roomById(id);
+      html += '<div class="roomcard' + (i === 1 ? ' tall' : '') + '">' +
+        '<a href="room.html?id=' + r.id + '"><img src="' + r.photo + '" alt="' + r.photoAlt + '"></a>' +
+        txtBlock(r) + '</div>';
+    });
+    html += '</div>';
+
+    host.innerHTML = html;
+  })();
+</script>
+</body>
+</html>
