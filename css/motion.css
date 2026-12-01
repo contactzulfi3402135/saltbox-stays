@@ -1,0 +1,23 @@
+/* Motion layer styles — loaded only by the home page and the rooms
+   page. The booking page and the innkeeper view keep the plain
+   styles.css and stay completely still. */
+
+/* Lenis' own recommended base styles */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* hero headline line masks — the spans are built by motion.js;
+   without JS these classes never appear and the h1 is plain text */
+.w-word { display: inline-block; }
+.w-mask {
+  display: block; overflow: hidden;
+  /* a little room below the baseline so descenders aren't clipped
+     while the line is mid-rise */
+  padding-bottom: 0.09em; margin-bottom: -0.09em;
+}
+.w-inner { display: block; will-change: transform; }
+
+.hero { will-change: clip-path; }
+.hero img { will-change: transform; }
