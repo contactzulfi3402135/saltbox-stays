@@ -1,72 +1,50 @@
-/* Motion layer styles — loaded only by the home page and the rooms
-   page. The booking page and the innkeeper view keep the plain
-   styles.css and stay completely still. */
+/* Motion styles — the CSS half of js/motion.js. Everything here is
+   gated behind .motion-ok, a class motion.js adds only when the
+   visitor hasn't asked for reduced motion. Without JS, or with
+   reduced motion, none of this exists and nothing is ever hidden. */
 
-/* Lenis' own recommended base styles */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
-.lenis.lenis-stopped { overflow: hidden; }
+/* photographs cross-fade once, slowly, as they arrive */
+.motion-ok [data-fade] { opacity: 0; transition: opacity 0.9s ease; }
+.motion-ok [data-fade].in { opacity: 1; }
 
-/* hero headline line masks — the spans are built by motion.js;
-   without JS these classes never appear and the h1 is plain text */
-.w-word { display: inline-block; }
-.w-mask {
-  display: block; overflow: hidden;
-  /* a little room below the baseline so descenders aren't clipped
-     while the line is mid-rise */
-  padding-bottom: 0.09em; margin-bottom: -0.09em;
+/* the diary's line draws as the nights are picked — diary.js adds
+   the range classes a frame after the cells land, so this transition
+   is what draws the line */
+.motion-ok .dcell.inrange::after,
+.motion-ok .dcell.endpoint::after {
+  transform: scaleX(1); transform-origin: left center;
+  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
 }
-.w-inner { display: block; will-change: transform; }
-
-.hero { will-change: clip-path; }
-.hero img { will-change: transform; }
-
-/* parallax photo drifts inside its frame (motion.js scales it up
-   first) — the frame has to clip, or the drift spills over the caption */
-.band-photo { overflow: hidden; }
-.band-photo img { will-change: transform; }
-
-/* same for the story collage photos — motion.js scales them up and
-   drifts each one at its own pace inside its frame */
-.collage-photo img { will-change: transform; }
+.motion-ok .dcell.line-from::after { transform: scaleX(0); }
 
 /* ---------- header stays put ---------- */
-/* The whole header sticks: the phone number and the Book a room
-   button stay one glance away however far down the page someone
-   has read. The wrapper needs the paper background — the header
-   itself is transparent and scrolling content would show through. */
-#sitehead { position: sticky; top: 0; z-index: 55; background: var(--paper); }
+/* The phone number and the Book button stay one glance away however
+   far down the page someone has read. The wrapper needs the ground
+   background — the header itself is transparent and scrolling
+   content would show through. */
+#sitehead { position: sticky; top: 0; z-index: 55; background: var(--ground); }
 
 /* ---------- micro-interactions ---------- */
 
-/* nav links grow a line underneath in the door red, matching the
-   colour they already turn on hover */
 nav.main a:not(.booklink) { position: relative; }
 nav.main a:not(.booklink)::after {
   content: ''; position: absolute; left: 0; bottom: -2px;
-  width: 100%; height: 2px; background: var(--door-red);
+  width: 100%; height: 2px; background: var(--door);
   transform: scaleX(0); transform-origin: right;
   transition: transform 0.22s ease-out;
 }
 nav.main a:not(.booklink):hover::after { transform: scaleX(1); transform-origin: left; }
 
-/* buttons press, they don't just change colour */
 .btn { transition: background-color 0.2s ease-out, transform 0.15s ease-out; }
 .btn:active { transform: scale(0.97); }
 nav.main a.booklink { transition: background-color 0.2s ease-out, transform 0.15s ease-out; }
 nav.main a.booklink:active { transform: scale(0.97); }
 
-/* room cards: the photo settles in a touch closer on hover.
-   The anchor clips it, or the zoom spills over the words below. */
-.roomcard > a { display: block; overflow: hidden; }
-.roomcard img { transition: transform 0.35s ease-out; }
-.roomcard:hover img { transform: scale(1.04); }
+.room-entry .pic { overflow: hidden; }
+.room-entry .pic img { transition: transform 0.4s ease-out; }
+.room-entry:hover .pic img { transform: scale(1.03); }
 
-/* ---------- reduced motion ---------- */
-/* motion.js already refuses to run for these users; this covers the
-   pure-CSS pieces (the hover transitions) too. */
 @media (prefers-reduced-motion: reduce) {
   .btn, nav.main a.booklink, nav.main a:not(.booklink)::after,
-  .roomcard img { transition: none; }
+  .room-entry .pic img { transition: none; }
 }

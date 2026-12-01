@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Saltbox Inn — Camden, Maine</title>
 <meta name="description" content="A six-room inn in a 1790 saltbox house in Camden, Maine. Breakfast included, ten minutes' walk to the harbor.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316283a'/%3E%3Crect x='12' y='10' width='8' height='14' fill='%23b3402e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,700;0,800;1,400&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
@@ -14,189 +15,225 @@
 
 <div id="sitehead"></div>
 
-<main class="wrap">
+<main>
 
-  <figure class="hero" style="margin-left:0;margin-right:0">
-    <img src="img/house.jpg" alt="The Saltbox Inn from the street — a white house with a long porch">
-    <figcaption>The house from Bay View Street. Most evenings end up on that porch.</figcaption>
-  </figure>
-
-  <div class="intro">
-    <div class="text">
-      <h1>A small inn in an old saltbox, ten minutes from the harbor.</h1>
-      <div class="redrule"></div>
-      <p class="lede">Six rooms, a big breakfast, and a house that has stood on this street since 1790. We&rsquo;re Martha and Tom Ellery — we bought the place in 2004, fixed the roof twice, and still argue about the right way to make coffee.</p>
-      <p>The harbor is a ten-minute walk downhill: working boats, two schooners that take people out for the day, and a coffee shop that opens earlier than we do. Camden Hills State Park is a five-minute drive if you want the view from Mt. Battie, which is the one on all the postcards, and for once the postcards are not exaggerating.</p>
-      <p>Breakfast is included in every rate, and so is parking. There are no other fees, added at the door or anywhere else.</p>
+  <!-- The Street -->
+  <section class="street">
+    <div class="street-photo" data-fade>
+      <img src="img/house.jpg" alt="The Saltbox Inn from the street — a shingled house with a long porch">
     </div>
-    <aside class="side">
-      <h3>Good to know</h3>
-      <ul>
-        <li>Check-in from 3 PM, until about 9. Later than that, <a href="about.html">read this</a>.</li>
-        <li>Coffee is out at 6:30. Breakfast is at 8.</li>
-        <li>One dog is welcome in the Kitchen Garden Room ($25 a stay).</li>
-        <li>Parking is behind the house and it&rsquo;s free.</li>
-        <li>The Wi-Fi reaches every room except, some days, the Widow&rsquo;s Walk. We&rsquo;re working on it.</li>
-      </ul>
-    </aside>
-  </div>
-
-  <form class="checkbar" id="checkbar">
-    <div>
-      <h3>Check your dates</h3>
-      <span class="small muted">Two-night minimum on October weekends, otherwise none.</span>
-    </div>
-    <div class="field">
-      <label for="cb-in">Arrive</label>
-      <input type="date" id="cb-in" required>
-    </div>
-    <div class="field">
-      <label for="cb-out">Leave</label>
-      <input type="date" id="cb-out" required>
-    </div>
-    <button class="btn red" type="submit">See what&rsquo;s free</button>
-  </form>
-
-  <h2>Three of the six rooms</h2>
-  <p class="muted" style="max-width:42rem">Every room is different because the house made them that way. The full list, with honest descriptions, is on the <a href="rooms.html">rooms page</a>.</p>
-
-  <div id="home-rooms"></div>
-
-  <div class="split">
-    <div class="grow">
-      <h2 style="margin-top:0">Breakfast</h2>
-      <p>Coffee is out at 6:30 — help yourself, the mugs are in the cupboard by the stove. Breakfast is at 8 at the big table: eggs from a farm two roads over, whatever Martha is baking that week, fruit, and toast that actually fills the plate.</p>
-      <p>If you&rsquo;re leaving early — a sunrise sail, the first ferry to Vinalhaven — tell us the night before and we&rsquo;ll pack you something for the road. People forget to ask. Ask.</p>
-      <p class="small muted">Allergies and such: tell us when you book and we&rsquo;ll work around them. The kitchen handles gluten-free most weeks without any fuss.</p>
-    </div>
-    <div class="pic">
-      <img src="img/breakfast.jpg" alt="Breakfast laid out on the big table">
-    </div>
-  </div>
-
-  <figure class="band" style="margin-left:0;margin-right:0">
-    <div class="band-photo"><img src="img/bay.jpg" alt="A sailboat under way off the Maine coast"></div>
-    <figcaption class="small muted" style="padding-top:7px">Penobscot Bay, on a day when the wind cooperated. The harbor is ten minutes&rsquo; walk; the boats leave from the public landing.</figcaption>
-  </figure>
-
-  <section class="story">
-    <h2>The house</h2>
-    <p class="muted" style="max-width:42rem">Two hundred and thirty-six years, four sets of owners, and one long roof sloping down the back. The short version:</p>
-
-    <div class="story-grid">
-      <div class="collage">
-        <figure class="collage-item" data-drift="6">
-          <div class="collage-photo"><img src="img/house.jpg" alt="The Saltbox Inn from the street — a white house with a long porch"></div>
-          <figcaption>The house, from Bay View Street</figcaption>
-        </figure>
-        <figure class="collage-item" data-drift="9">
-          <div class="collage-photo"><img src="img/parlor.jpg" alt="The parlor, with the blue sofa and the bookcase"></div>
-          <figcaption>The parlor, where the evenings end up</figcaption>
-        </figure>
-        <figure class="collage-item" data-drift="7">
-          <div class="collage-photo"><img src="img/garden.jpg" alt="The kitchen garden behind the house"></div>
-          <figcaption>The kitchen garden — August tomatoes start here</figcaption>
-        </figure>
-        <figure class="collage-item" data-drift="10">
-          <div class="collage-photo"><img src="img/bay.jpg" alt="Evening light on Penobscot Bay"></div>
-          <figcaption>Penobscot Bay, ten minutes down the hill</figcaption>
-        </figure>
+    <h1 class="place-word">CAMDEN<span class="vh"> — The Saltbox Inn, a six-room inn in a 1790 saltbox house, Camden, Maine</span></h1>
+    <div class="wrap">
+      <div class="street-cap">
+        <span>The house from Bay View Street. Most evenings end up on that porch.</span>
+        <span>12 Bay View Street · the house since 1790, the inn since 1998</span>
       </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+
+    <!-- The Porch -->
+    <section class="chapter">
+      <div class="porch-grid">
+        <div>
+          <h2>A small inn in an old saltbox, ten minutes from the harbor.</h2>
+          <p class="lede">Six rooms, a big breakfast, and a house that has stood on this street since 1790. We&rsquo;re Martha and Tom Ellery — we bought the place in 2004, fixed the roof twice, and still argue about the right way to make coffee.</p>
+          <p>The harbor is a ten-minute walk downhill: working boats, two schooners that take people out for the day, and a coffee shop that opens earlier than we do. Camden Hills State Park is a five-minute drive if you want the view from Mt. Battie, which is the one on all the postcards, and for once the postcards are not exaggerating.</p>
+          <p>Breakfast is included in every rate, and so is parking. There are no other fees, added at the door or anywhere else.</p>
+        </div>
+        <aside class="margin-notes">
+          <h3>Good to know</h3>
+          <ul>
+            <li>Check-in from 3 PM, until about 9. Later than that, <a href="about.html">read this</a>.</li>
+            <li>Coffee is out at 6:30. Breakfast is at 8.</li>
+            <li>One dog is welcome in the Kitchen Garden Room ($25 a stay).</li>
+            <li>Parking is behind the house and it&rsquo;s free.</li>
+            <li>The Wi-Fi reaches every room except, some days, the Widow&rsquo;s Walk. We&rsquo;re working on it.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- The Diary -->
+    <section class="chapter">
+      <div class="diary-strip">
+        <div class="diary-strip-head">
+          <h3>The diary</h3>
+          <span class="small muted">How much of the house is in, the next fourteen days — from the book itself, not a guess.</span>
+        </div>
+        <div class="fortnight" id="fortnight"></div>
+        <form class="checkbar" id="checkbar">
+          <div>
+            <h3>Check your dates</h3>
+            <span class="small muted">Two-night minimum on October weekends, otherwise none.</span>
+          </div>
+          <div class="field">
+            <label for="cb-in">Arrive</label>
+            <input type="date" id="cb-in" required>
+          </div>
+          <div class="field">
+            <label for="cb-out">Leave</label>
+            <input type="date" id="cb-out" required>
+          </div>
+          <button class="btn red" type="submit">See what&rsquo;s free</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- The Breakfast Room -->
+    <section class="chapter">
+      <div class="split">
+        <div class="grow">
+          <h2 style="margin-top:0">The breakfast room</h2>
+          <p class="dropcap">Coffee is out at 6:30 — help yourself, the mugs are in the cupboard by the stove. Breakfast is at 8 at the big table: eggs from a farm two roads over, whatever Martha is baking that week, fruit, and toast that actually fills the plate.</p>
+          <p>If you&rsquo;re leaving early — a sunrise sail, the first ferry to Vinalhaven — tell us the night before and we&rsquo;ll pack you something for the road. People forget to ask. Ask.</p>
+          <p class="small muted">Allergies and such: tell us when you book and we&rsquo;ll work around them. The kitchen handles gluten-free most weeks without any fuss.</p>
+        </div>
+        <div class="pic">
+          <img src="img/breakfast.jpg" alt="Breakfast laid out on the big table" data-fade>
+          <p class="cap">The big table, most mornings. Breakfast is at 8; the argument about coffee starts at 6:30.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- The Bay -->
+  <section class="chapter">
+    <div class="bay-photo">
+      <img id="bay-img" src="img/bay.jpg" alt="Evening light on Penobscot Bay">
+    </div>
+    <div class="wrap">
+      <p class="cap">Penobscot Bay, on a day when the wind cooperated. The harbor is ten minutes&rsquo; walk; the boats leave from the public landing.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+
+    <!-- Up the Stairs: the Rooms -->
+    <section class="chapter">
+      <div class="chapter-head">
+        <h2>Up the stairs</h2>
+        <p class="muted" style="max-width:42rem">Every room is different because the house made them that way. The full list, with honest descriptions, is on the <a href="rooms.html">rooms page</a>.</p>
+      </div>
+      <div class="rooms-index" id="home-rooms"></div>
+    </section>
+
+    <!-- The House's Story -->
+    <section class="chapter">
+      <h2>The house</h2>
+      <p class="muted" style="max-width:42rem">Two hundred and thirty-six years, four sets of owners, and one long roof sloping down the back. The short version:</p>
+
+      <figure style="margin:2rem 0 0">
+        <img src="img/parlor.jpg" alt="The parlor, with the blue sofa and the bookcase" data-fade>
+        <figcaption class="cap">The parlor, where the evenings end up. The blue sofa is where the dog would sit if the dog were allowed, which the dog knows.</figcaption>
+      </figure>
 
       <div class="beats">
         <div class="beat">
           <span class="beat-year">1790</span>
-          <h3>A captain builds it</h3>
-          <p>Captain Elias Ward built the house with money from the coasting trade, and his family stayed in it, in one form or another, until 1962. The charts on the Captain&rsquo;s Room wall came with the house. They&rsquo;re still there.</p>
+          <div>
+            <h3>A captain builds it</h3>
+            <p>Captain Elias Ward built the house with money from the coasting trade, and his family stayed in it, in one form or another, until 1962. The charts on the Captain&rsquo;s Room wall came with the house. They&rsquo;re still there.</p>
+          </div>
         </div>
         <div class="beat">
           <span class="beat-year">1998</span>
-          <h3>The Halls make it an inn</h3>
-          <p>After the Wards it was a boarding house, then briefly and unsuccessfully a restaurant, then just a house again. The Halls turned it into an inn in 1998 and ran it the way we&rsquo;d have wanted it run — which made what happened next easier.</p>
+          <div>
+            <h3>The Halls make it an inn</h3>
+            <p>After the Wards it was a boarding house, then briefly and unsuccessfully a restaurant, then just a house again. The Halls turned it into an inn in 1998 and ran it the way we&rsquo;d have wanted it run — which made what happened next easier.</p>
+          </div>
         </div>
         <div class="beat">
           <span class="beat-year">2004</span>
-          <h3>Our first guests</h3>
-          <p>Martha had cooked breakfast here for two summers and had opinions about how the place should be run; buying it from the Halls turned out to be the only way to win those arguments. Our first guests had booked with the Halls and decided to risk the new owners. They&rsquo;ve come back every October since.</p>
+          <div>
+            <h3>Our first guests</h3>
+            <p>Martha had cooked breakfast here for two summers and had opinions about how the place should be run; buying it from the Halls turned out to be the only way to win those arguments. Our first guests had booked with the Halls and decided to risk the new owners. They&rsquo;ve come back every October since.</p>
+          </div>
         </div>
         <div class="beat">
           <span class="beat-year">Every morning</span>
-          <h3>The breakfast room</h3>
-          <p>Coffee is out at 6:30 and breakfast is at 8, at the big table, with eggs from a farm two roads over. It&rsquo;s the room where the house actually happens — where the day&rsquo;s boats, weather, and other people&rsquo;s plans get sorted out over toast.</p>
+          <div>
+            <h3>The breakfast room</h3>
+            <p>Coffee is out at 6:30 and breakfast is at 8, at the big table, with eggs from a farm two roads over. It&rsquo;s the room where the house actually happens — where the day&rsquo;s boats, weather, and other people&rsquo;s plans get sorted out over toast.</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="fit">
-    <h2>Is it your kind of place?</h2>
-    <p class="muted" style="max-width:42rem">We&rsquo;d rather tell you now than have you find out at nine on your first night. Two lists, both honest:</p>
-    <div class="fit-cols">
-      <div class="fit-col">
-        <h3>You&rsquo;ll love it here if&hellip;</h3>
-        <ul>
-          <li>an early night and a big breakfast sound like the point of the trip, not a compromise;</li>
-          <li>you read — there are chairs for it, and lamps that are actually bright enough to read by;</li>
-          <li>breakfast at one big table sounds like company rather than a crowd;</li>
-          <li>a floor that slopes a little charms you more than it bothers you. The house is 236 years old. So would you.</li>
-        </ul>
+    <!-- Good to Know -->
+    <section class="chapter">
+      <h2>Good to know</h2>
+      <p class="muted" style="max-width:42rem">We&rsquo;d rather tell you now than have you find out at nine on your first night. Two lists, both honest:</p>
+      <div class="fit-cols">
+        <div class="fit-col">
+          <h3>You&rsquo;ll love it here if&hellip;</h3>
+          <ul>
+            <li>an early night and a big breakfast sound like the point of the trip, not a compromise;</li>
+            <li>you read — there are chairs for it, and lamps that are actually bright enough to read by;</li>
+            <li>breakfast at one big table sounds like company rather than a crowd;</li>
+            <li>a floor that slopes a little charms you more than it bothers you. The house is 236 years old. So would you.</li>
+          </ul>
+        </div>
+        <div class="fit-col">
+          <h3>Maybe not for you if&hellip;</h3>
+          <ul>
+            <li>you want nightlife — Camden goes quiet early, and this house goes quiet with it;</li>
+            <li>you need a TV in the room — there isn&rsquo;t one in any of the six. There&rsquo;s the porch, the parlor, and the view;</li>
+            <li>you&rsquo;re counting on dinner or room service — ours is a breakfast kitchen. The restaurants are a ten-minute walk, and we&rsquo;ll tell you which ones we&rsquo;d pick;</li>
+            <li>you&rsquo;ll be on video calls all day — the Wi-Fi reaches most rooms, but it&rsquo;s a country connection, and the Widow&rsquo;s Walk is patchy some days.</li>
+          </ul>
+        </div>
       </div>
-      <div class="fit-col">
-        <h3>Maybe not for you if&hellip;</h3>
-        <ul>
-          <li>you want nightlife — Camden goes quiet early, and this house goes quiet with it;</li>
-          <li>you need a TV in the room — there isn&rsquo;t one in any of the six. There&rsquo;s the porch, the parlor, and the view;</li>
-          <li>you&rsquo;re counting on dinner or room service — ours is a breakfast kitchen. The restaurants are a ten-minute walk, and we&rsquo;ll tell you which ones we&rsquo;d pick;</li>
-          <li>you&rsquo;ll be on video calls all day — the Wi-Fi reaches most rooms, but it&rsquo;s a country connection, and the Widow&rsquo;s Walk is patchy some days.</li>
-        </ul>
+
+      <div class="faq">
+        <details class="faq-item">
+          <summary>What time is check-in? And check-out?</summary>
+          <p>Check-in is from 3 PM, and we&rsquo;re around until about 9. Later than that isn&rsquo;t a problem if we know — we&rsquo;ll leave the porch light on and your key in the red box by the front door. Check-out is by 11 AM; if nobody&rsquo;s coming into your room that day, we&rsquo;re usually easy about noon — ask at breakfast.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I bring my dog?</summary>
+          <p>One dog is welcome in the Kitchen Garden Room — it has its own door to the garden — for $25 for the whole stay, and we&rsquo;ll cover the furniture. The other rooms are dog-free, and cats, we&rsquo;re afraid, are a no: Martha is allergic, which settles most questions in this house.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does breakfast work?</summary>
+          <p>Coffee is out at 6:30 — help yourself, the mugs are by the stove. Breakfast is at 8 at the big table and it&rsquo;s included in the rate: eggs from a farm two roads over, whatever Martha is baking that week, fruit, and toast that fills the plate. Leaving early, for a boat or the first ferry? Tell us the night before and we&rsquo;ll pack you something for the road.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What if I have to cancel?</summary>
+          <p>Cancelling is free until 7 days before you arrive — email or call, no forms. Inside 7 days, the first night is charged, unless we manage to rebook the room, in which case we refund it and don&rsquo;t make a thing of it. To change a booking instead, call (207) 555-0119 with your reference — it starts SB-.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Where do I park?</summary>
+          <p>Behind the house. The drive is on the left just past the porch — gravel, easy to miss the first time; everyone does. One car per room, and it&rsquo;s free. If the gravel is ever full, the town lot two streets over on Mechanic Street is free overnight.</p>
+        </details>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="guestbook">
-    <h2>From the guest book</h2>
-    <div class="gb-stats">
-      <div class="gb-stat"><b>22</b><span>years hosting — we bought the place in 2004</span></div>
-      <div class="gb-stat"><b>5,000+</b><span>guests through the door; we lost count years ago</span></div>
-      <div class="gb-stat"><b>1 in 3</b><span>stays is somebody coming back</span></div>
-    </div>
-    <blockquote>
-      &ldquo;Rain the whole weekend and we didn&rsquo;t mind. Tom lent us boots. The blueberry cake alone was worth the drive.&rdquo;
-      <footer>— Deb &amp; Alan R., Burlington VT, October</footer>
-    </blockquote>
-    <blockquote>
-      &ldquo;Third stay. The Garden Room again because the dog insists. Breakfast was at 8, we were at the table at 7:55 like always.&rdquo;
-      <footer>— M. Callahan, Portland, June</footer>
-    </blockquote>
-    <blockquote>
-      &ldquo;Stairs to the Widow&rsquo;s Walk are no joke but the harbor at 6 AM from that window is the best thing I&rsquo;ve seen all year.&rdquo;
-      <footer>— Priya S., Boston, September</footer>
-    </blockquote>
-  </section>
+    <!-- The Guest Book -->
+    <section class="chapter guestbook">
+      <h2>From the guest book</h2>
+      <div class="gb-stats">
+        <div class="gb-stat"><b>22</b><span>years hosting — we bought the place in 2004</span></div>
+        <div class="gb-stat"><b>5,000+</b><span>guests through the door; we lost count years ago</span></div>
+        <div class="gb-stat"><b>1 in 3</b><span>stays is somebody coming back</span></div>
+      </div>
+      <blockquote>
+        &ldquo;Rain the whole weekend and we didn&rsquo;t mind. Tom lent us boots. The blueberry cake alone was worth the drive.&rdquo;
+        <footer>— Deb &amp; Alan R., Burlington VT, October</footer>
+      </blockquote>
+      <blockquote>
+        &ldquo;Third stay. The Garden Room again because the dog insists. Breakfast was at 8, we were at the table at 7:55 like always.&rdquo;
+        <footer>— M. Callahan, Portland, June</footer>
+      </blockquote>
+      <blockquote>
+        &ldquo;Stairs to the Widow&rsquo;s Walk are no joke but the harbor at 6 AM from that window is the best thing I&rsquo;ve seen all year.&rdquo;
+        <footer>— Priya S., Boston, September</footer>
+      </blockquote>
+    </section>
 
-  <section class="faq">
-    <h2>Things people ask</h2>
-    <details class="faq-item">
-      <summary>What time is check-in? And check-out?</summary>
-      <p>Check-in is from 3 PM, and we&rsquo;re around until about 9. Later than that isn&rsquo;t a problem if we know — we&rsquo;ll leave the porch light on and your key in the red box by the front door. Check-out is by 11 AM; if nobody&rsquo;s coming into your room that day, we&rsquo;re usually easy about noon — ask at breakfast.</p>
-    </details>
-    <details class="faq-item">
-      <summary>Can I bring my dog?</summary>
-      <p>One dog is welcome in the Kitchen Garden Room — it has its own door to the garden — for $25 for the whole stay, and we&rsquo;ll cover the furniture. The other rooms are dog-free, and cats, we&rsquo;re afraid, are a no: Martha is allergic, which settles most questions in this house.</p>
-    </details>
-    <details class="faq-item">
-      <summary>How does breakfast work?</summary>
-      <p>Coffee is out at 6:30 — help yourself, the mugs are by the stove. Breakfast is at 8 at the big table and it&rsquo;s included in the rate: eggs from a farm two roads over, whatever Martha is baking that week, fruit, and toast that fills the plate. Leaving early, for a boat or the first ferry? Tell us the night before and we&rsquo;ll pack you something for the road.</p>
-    </details>
-    <details class="faq-item">
-      <summary>What if I have to cancel?</summary>
-      <p>Cancelling is free until 7 days before you arrive — email or call, no forms. Inside 7 days, the first night is charged, unless we manage to rebook the room, in which case we refund it and don&rsquo;t make a thing of it. To change a booking instead, call (207) 555-0119 with your reference — it starts SB-.</p>
-    </details>
-    <details class="faq-item">
-      <summary>Where do I park?</summary>
-      <p>Behind the house. The drive is on the left just past the porch — gravel, easy to miss the first time; everyone does. One car per room, and it&rsquo;s free. If the gravel is ever full, the town lot two streets over on Mechanic Street is free overnight.</p>
-    </details>
-  </section>
+  </div>
 
 </main>
 
@@ -208,33 +245,47 @@
 <script src="js/app.js"></script>
 <script src="js/chat.js"></script>
 <script>
-  // three rooms on the home page: the Harbor Room wide, then two uneven
+  // the diary's fortnight: fourteen days from the real book — how many
+  // of the six rooms are in each night, counted the way the innkeeper
+  // counts them (a booking occupies its check-in night through the
+  // night before check-out; cancelled bookings count for nothing)
+  (function () {
+    var host = document.getElementById('fortnight');
+    var bookings = INN.load();
+    var today = INN.todayISO();
+    var dows = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    var html = '';
+    for (var i = 0; i < 14; i++) {
+      var day = INN.addDays(today, i);
+      var d = INN.parseISO(day);
+      var inCount = bookings.filter(function (b) {
+        return b.status !== 'cancelled' && b.checkin <= day && day < b.checkout;
+      }).length;
+      var note = inCount === 0 ? 'house empty' :
+        inCount === 6 ? 'house full' :
+        inCount + ' of 6 in';
+      html += '<div class="fday' + (i === 0 ? ' today' : '') + (inCount === 6 ? ' full' : '') + '">' +
+        '<div class="dow">' + (i === 0 ? 'Today' : dows[d.getDay()]) + '</div>' +
+        '<div class="d">' + d.getDate() + '</div>' +
+        '<div class="n">' + note + '</div></div>';
+    }
+    host.innerHTML = html;
+  })();
+
+  // three of the six rooms, as an index you read: name, one true line,
+  // the rate. The whole list is on the rooms page.
   (function () {
     var host = document.getElementById('home-rooms');
     var picks = ['harbor', 'widows-walk', 'garden'];
-    var html = '';
-    picks.forEach(function (id, i) {
+    host.innerHTML = picks.map(function (id) {
       var r = SALTBOX.roomById(id);
-      if (i === 0) {
-        html += '<div class="roomrow"><div class="pic"><a href="room.html?id=' + r.id + '">' +
-          '<img src="' + r.photo + '" alt="' + r.name + '"></a></div>' +
-          '<div class="txt"><h3><a href="room.html?id=' + r.id + '">' + r.name + '</a></h3>' +
-          '<p>' + r.short + '</p>' +
-          '<p class="rate">$' + r.weekday + ' a night, $' + r.weekend + ' on Fridays and Saturdays.</p>' +
-          '<p><a href="room.html?id=' + r.id + '">More about this room &rarr;</a></p></div></div>';
-      }
-    });
-    html += '<div class="roomgrid">';
-    picks.slice(1).forEach(function (id, i) {
-      var r = SALTBOX.roomById(id);
-      html += '<div class="roomcard' + (i === 0 ? ' tall' : '') + '"><a href="room.html?id=' + r.id + '">' +
-        '<img src="' + r.photo + '" alt="' + r.name + '"></a>' +
-        '<h3><a href="room.html?id=' + r.id + '">' + r.name + '</a></h3>' +
-        '<p>' + r.short + '</p>' +
-        '<p class="rate">$' + r.weekday + ' / $' + r.weekend + ' weekends</p></div>';
-    });
-    html += '</div>';
-    host.innerHTML = html;
+      return '<div class="room-line">' +
+        '<a class="room-name" href="room.html?id=' + r.id + '">' + r.name + '</a>' +
+        '<span class="rate">$' + r.weekday + ' <small>a night</small><br>$' + r.weekend + ' <small>Fri &amp; Sat</small></span>' +
+        '<p class="one-line">' + r.short + '</p>' +
+        '<span class="go"><a href="room.html?id=' + r.id + '">The room &rarr;</a> &nbsp;·&nbsp; <a href="book.html?room=' + r.id + '">Book it</a></span>' +
+        '</div>';
+    }).join('');
   })();
 
   document.getElementById('checkbar').addEventListener('submit', function (e) {
@@ -244,9 +295,6 @@
     if (i && o) location.href = 'book.html?in=' + i + '&out=' + o;
   });
 </script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 <script src="js/motion.js"></script>
 </body>
 </html>
