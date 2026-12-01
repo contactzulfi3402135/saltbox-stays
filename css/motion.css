@@ -21,3 +21,8 @@ html.lenis, html.lenis body { height: auto; }
 
 .hero { will-change: clip-path; }
 .hero img { will-change: transform; }
+
+/* parallax photo drifts inside its frame (motion.js scales it up
+   first) — the frame has to clip, or the drift spills over the caption */
+.band-photo { overflow: hidden; }
+.band-photo img { will-change: transform; }

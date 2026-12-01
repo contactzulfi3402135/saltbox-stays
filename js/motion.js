@@ -150,4 +150,95 @@
       leadTl.fromTo(leadImg, { scale: 1.18 }, { scale: 1, duration: 1.15, ease: 'expo.out' }, 0);
     }
   }
+
+  /* ---------- section reveals ---------- */
+
+  // Everything animated registers here first, so a block and its children
+  // never get two animations stacked on top of each other.
+  var claimed = new Set();
+  function claim(el) {
+    if (claimed.has(el)) return false;
+    claimed.add(el);
+    return true;
+  }
+  function insideClaimed(el) {
+    var found = false;
+    claimed.forEach(function (c) { if (c !== el && c.contains(el)) found = true; });
+    return found;
+  }
+  function hasClaimedInside(el) {
+    var found = false;
+    claimed.forEach(function (c) { if (c !== el && el.contains(c)) found = true; });
+    return found;
+  }
+
+  var HIDDEN = { opacity: 0, y: 30 };
+
+  // grouped things — the room cards in a grid, the guest book entries —
+  // rise together with a small stagger rather than one lonely fade each
+  var groups = [
+    { box: '.roomgrid', item: '.roomcard' },
+    { box: '.guestbook', item: 'blockquote' }
+  ];
+  groups.forEach(function (g) {
+    document.querySelectorAll(g.box).forEach(function (box) {
+      var items = Array.prototype.filter.call(box.querySelectorAll(g.item), claim);
+      if (!items.length) return;
+      gsap.set(items, HIDDEN);
+      ScrollTrigger.batch(items, {
+        start: 'top 80%',
+        once: true,
+        onEnter: function (batch) {
+          gsap.to(batch, { opacity: 1, y: 0, duration: 0.8, stagger: 0.08 });
+        }
+      });
+    });
+  });
+
+  // everything else — section headings, the date checker, the wide room
+  // rows, the breakfast split, the call-us note — fades up on its own
+  var leadRow = leadPic ? leadPic.closest('.roomrow') : null;
+  var singleSelectors = [
+    '.checkbar',
+    '.roomrow',
+    'main h2',
+    '.split > *',
+    '.band',
+    '.note-box'
+  ];
+  var singles = [];
+  singleSelectors.forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      if (el === leadRow) return; // the lead row already has its clip reveal
+      if (claimed.has(el) || insideClaimed(el) || hasClaimedInside(el)) return;
+      claim(el);
+      singles.push(el);
+    });
+  });
+  singles.forEach(function (el) {
+    gsap.set(el, HIDDEN);
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 80%',
+      once: true,
+      onEnter: function () { gsap.to(el, { opacity: 1, y: 0, duration: 0.85 }); }
+    });
+  });
+
+  /* ---------- parallax on the wide bay photo ---------- */
+  // Kept small: the photo is scaled up a touch so it has room to drift
+  // inside its frame without ever showing an edge.
+  document.querySelectorAll('.band-photo img').forEach(function (img) {
+    gsap.set(img, { scale: 1.22 });
+    gsap.fromTo(img, { yPercent: -11 }, {
+      yPercent: 11,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: img.closest('.band-photo') || img,
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true
+      }
+    });
+  });
 })();
