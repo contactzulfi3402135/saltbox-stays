@@ -208,6 +208,6 @@
     return 'That one\'s beyond my list, and I\'d rather say so than make something up. I can answer about dates and availability, breakfast, dogs, parking, check-in times, and cancellations. For the rest: (207) 555-0119, 8 AM to 9 PM, or stay@thesaltboxinn.com.';
   }
 
-  // exposed for the test harness
+  // exposed for the test script
   window.SALTBOX_CHAT = { parseDates: parseDates, answer: answer };
 })();

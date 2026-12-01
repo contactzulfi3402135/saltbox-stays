@@ -137,5 +137,5 @@ var SALTBOX = (function () {
   return { ROOMS: ROOMS, SEEDS: SEEDS, TAX: TAX, roomById: roomById };
 })();
 
-// let the node test harness get at the data
+// let the node test script get at the data
 if (typeof module !== 'undefined' && module.exports) module.exports = SALTBOX;
